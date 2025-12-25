@@ -1,0 +1,5 @@
+{
+  "name": "Madrasa Academic Transcript Generator",
+  "description": "A professional tool for generating and printing high-fidelity academic transcripts for Madrasa students with automated GPA calculation and local storage.",
+  "requestFramePermissions": []
+}

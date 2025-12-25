@@ -1,0 +1,161 @@
+body {
+  font-family: "Noto Serif Bengali", serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  color: #000;
+  background-color: #f1f5f9;
+  overflow-x: hidden;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.transcript-container {
+  color: #000 !important;
+  background: white !important;
+  box-sizing: border-box;
+}
+
+.transcript-container table,
+.transcript-container th,
+.transcript-container td,
+.transcript-container div {
+  border-color: #000 !important;
+  color: #000 !important;
+}
+
+.border-black-exact {
+  border: 1.5px solid #000 !important;
+}
+
+.transcript-container td,
+.transcript-container th {
+  border: 1px solid #000 !important;
+}
+
+/* Responsive Preview Scaling in UI */
+.preview-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.preview-scale-wrapper {
+  transform-origin: top center;
+  transition: transform 0.2s ease-in-out;
+}
+
+/* Scaling for different screen sizes */
+@media (max-width: 1600px) {
+  body.landscape-mode .preview-scale-wrapper {
+    transform: scale(0.65);
+  }
+}
+@media (max-width: 1400px) {
+  body.portrait-mode .preview-scale-wrapper {
+    transform: scale(0.9);
+  }
+  body.landscape-mode .preview-scale-wrapper {
+    transform: scale(0.55);
+  }
+}
+@media (max-width: 1200px) {
+  body.portrait-mode .preview-scale-wrapper {
+    transform: scale(0.75);
+  }
+  body.landscape-mode .preview-scale-wrapper {
+    transform: scale(0.5);
+  }
+}
+@media (max-width: 1024px) {
+  body.portrait-mode .preview-scale-wrapper {
+    transform: scale(0.6);
+  }
+  body.landscape-mode .preview-scale-wrapper {
+    transform: scale(0.4);
+  }
+}
+@media (max-width: 768px) {
+  body.portrait-mode .preview-scale-wrapper {
+    transform: scale(0.45);
+  }
+  body.landscape-mode .preview-scale-wrapper {
+    transform: scale(0.3);
+  }
+}
+
+/* --- FIXED PRINT SECTION --- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  html, body {
+    height: 100vh !important; /* Force height to match paper */
+    overflow: hidden !important; /* CRITICAL: Hides any 1px spillover */
+    background-color: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .preview-container {
+    padding: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .preview-scale-wrapper {
+    transform: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+
+  /* This forces the container to fit the page exactly, overriding inline styles if needed */
+  .transcript-container {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    height: 100% !important; 
+    max-height: 100vh !important;
+    page-break-after: avoid !important;
+    page-break-before: avoid !important;
+    page-break-inside: avoid !important;
+    overflow: hidden !important;
+    border: none !important; /* Removes border if it adds width */
+  }
+
+  /* Ensures browser doesn't add headers/footers */
+  @page {
+    size: auto;
+    margin: 0mm;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button {
+  transition: all 0.2s ease;
+}
+
+input,
+select,
+textarea {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+  border: 1px solid #94a3b8 !important;
+}
